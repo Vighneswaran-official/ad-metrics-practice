@@ -45,6 +45,8 @@ main{padding:4px 16px calc(var(--navh) + 32px + var(--sb));max-width:1080px;marg
 .filters{display:grid;gap:10px;margin-bottom:16px}
 .find{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:15px}
 .find select{flex:1;max-width:260px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;font-size:16px}
+#stage{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.02em;padding:4px 12px;border-radius:99px;margin-bottom:10px}
+.s1{background:var(--blue);color:#fff}.s2{background:var(--teal);color:#0b1433}.s3{background:var(--yel);color:#0b1433}.s4{background:var(--up);color:var(--ink);border:1px solid var(--line)}
 #q{font-size:clamp(19px,2.2vw,23px);line-height:1.45;font-weight:500;margin-bottom:16px}#q strong{color:var(--yel);font-weight:600}
 .rates{display:grid;grid-template-columns:repeat(6,1fr);margin-bottom:6px}
 .rates span{grid-column:2/4;justify-self:center;background:var(--up);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap;color:var(--soft)}.rates span+span{grid-column:4/6}
@@ -84,9 +86,9 @@ main{padding:4px 16px calc(var(--navh) + 32px + var(--sb));max-width:1080px;marg
 @media(min-width:900px){.filters{grid-template-columns:1fr auto;align-items:center}.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start}.cal{margin-top:0}.empty{display:block}}
 </style>
 <section id="v-prac">
-<div class="filters"><div id="levels" class="seg" role="group" aria-label="Level"></div><label class="find">Find <select id="find"></select></label></div>
+<div class="filters"><div id="levels" class="seg" role="group" aria-label="Funnel stage"></div><label class="find">Find <select id="find"></select></label></div>
 <div class="cols"><div>
-<p id="q"></p><div id="map"></div>
+<div id="stage" class="stage"></div><p id="q"></p><div id="map"></div>
 <form id="form" autocomplete="off"><label for="ans" id="anslab"></label><div class="ans"><input id="ans" inputmode="decimal" enterkeyhint="done" placeholder="Your answer"><button id="check" class="pri">Check</button></div></form>
 <p id="msg" role="status"></p>
 <div class="acts"><button id="hint"></button><button id="like">Same kind</button><button id="next"></button></div>
@@ -180,18 +182,21 @@ const R={
  A_BV:['B','V','CPA','Cost ÷ Conversions',(a,b)=>`${a} ÷ ${b}`],
  S_OA:['AOV','CPA','ROAS','Order value ÷ CPA',(a,b)=>`${a} ÷ ${b}`]
 };
-// level, given, path of pairs, optional extra number that is not needed
+// funnel stage (1=Top, 2=Mid, 3=Bottom, 4=Full), given, path of pairs, optional extra number that is not needed
+const STAGE={1:['Top of funnel · Awareness','s1','top-of-funnel awareness'],2:['Mid of funnel · Consideration','s2','mid-of-funnel consideration'],3:['Bottom of funnel · Conversion','s3','bottom-of-funnel conversion'],4:['Full funnel · End-to-end','s4','full-funnel']};
 const T=[
- ...['K_IR','V_KC','K_BC','I_BM','K_VC','I_KR','B_KC','B_IM','R_IK','R_KV','C_BK','M_BI','A_BV','A_CV','C_AV','V_BA','B_VA'].map(p=>[1,R[p].slice(0,2),[p]]),
- [2,['B','CPC','CVR'],['K_BC','V_KC']],[2,['B','CPM','CTR'],['I_BM','K_IR']],[2,['I','CTR','CVR'],['K_IR','V_KC']],
- [2,['V','CVR','CTR'],['K_VC','I_KR']],[2,['V','CVR','CPC'],['K_VC','B_KC']],[2,['K','CTR','CPM'],['I_KR','B_IM']],
- [2,['B','CPC','CTR'],['K_BC','I_KR']],[2,['B','CPA','CVR'],['V_BA','K_VC']],[2,['CPM','CTR','CVR'],['C_MR','A_CV']],
- [2,['CPA','CVR','CTR'],['C_AV','M_CR']],[2,['CPC','CVR','AOV'],['A_CV','S_OA']],
- [3,['B','CPM','CTR','CVR'],['I_BM','K_IR','V_KC']],[3,['V','CVR','CTR','CPM'],['K_VC','I_KR','B_IM']],
- [3,['B','CPA','CVR','CTR'],['V_BA','K_VC','I_KR']],[3,['I','CTR','CVR','CPA'],['K_IR','V_KC','B_VA']],
- [3,['CPM','CTR','CVR','AOV'],['C_MR','A_CV','S_OA']],[3,['I','CPM','CTR','CVR'],['B_IM','K_IR','V_KC','A_BV']],
- [4,['B','CPC','CTR','CVR'],['K_BC','V_KC'],'CTR'],[4,['CTR','CPC','CVR'],['A_CV'],'CTR'],[4,['V','CVR','CPC','CTR'],['K_VC','B_KC'],'CTR'],
- [4,'daily'],[4,'uplift'],[4,'compare'],[4,'days'],[4,'video']
+ ...['I_BM','B_IM','M_BI','R_IK','K_IR','I_KR','M_CR'].map(p=>[1,R[p].slice(0,2),[p]]),
+ [1,['B','CPM','CTR'],['I_BM','K_IR']],[1,['K','CTR','CPM'],['I_KR','B_IM']],
+ ...['K_BC','B_KC','C_BK','R_KV','V_KC','K_VC','C_MR','C_AV'].map(p=>[2,R[p].slice(0,2),[p]]),
+ [2,['B','CPC','CVR'],['K_BC','V_KC']],[2,['I','CTR','CVR'],['K_IR','V_KC']],[2,['V','CVR','CPC'],['K_VC','B_KC']],[2,['B','CPC','CTR'],['K_BC','I_KR']],
+ ...['V_BA','B_VA','A_BV','A_CV','S_OA'].map(p=>[3,R[p].slice(0,2),[p]]),
+ [3,['B','CPA','CVR'],['V_BA','K_VC']],[3,['CPC','CVR','AOV'],['A_CV','S_OA']],[3,['CPM','CTR','CVR'],['C_MR','A_CV']],
+ [3,'uplift'],[3,'compare'],[3,'days'],
+ [4,['B','CPM','CTR','CVR'],['I_BM','K_IR','V_KC']],[4,['V','CVR','CTR','CPM'],['K_VC','I_KR','B_IM']],
+ [4,['B','CPA','CVR','CTR'],['V_BA','K_VC','I_KR']],[4,['I','CTR','CVR','CPA'],['K_IR','V_KC','B_VA']],
+ [4,['CPM','CTR','CVR','AOV'],['C_MR','A_CV','S_OA']],[4,['I','CPM','CTR','CVR'],['B_IM','K_IR','V_KC','A_BV']],
+ [4,['CPA','CVR','CTR'],['C_AV','M_CR']],[4,['B','CPC','CTR','CVR'],['K_BC','V_KC'],'CTR'],[4,['CTR','CPC','CVR'],['A_CV'],'CTR'],[4,['V','CVR','CPC','CTR'],['K_VC','B_KC'],'CTR'],
+ [4,'daily'],[4,'video']
 ].map((t,i)=>({id:i,lv:t[0],g:t[1],p:t[2],extra:t[3],sp:typeof t[1]=='string'?t[1]:'',want:t[2]?R[t[2].at(-1)][2]:{daily:'V',uplift:'X',compare:'X',days:'T',video:'CPA'}[t[1]]}));
 const CTRS=[.4,.5,.6,.8,1,1.2,1.25,1.5,1.6,1.8,2,2.2,2.4,2.5,2.8,3,3.2,3.5,3.6,4,4.5,4.8,5,6],CVRS=[1,1.2,1.5,1.6,2,2.4,2.5,3,3.2,3.5,3.6,4,4.5,4.8,5,6,7,7.5,8,9,10,12,15];
 const int=x=>Math.abs(x-Math.round(x))<1e-7;
@@ -233,7 +238,7 @@ const WHY={
 function step(p,w){const r=R[p];return{why:WHY[p](w),pair:[NAME[r[0]],NAME[r[1]]],out:r[2],val:w[r[2]],how:r[3],calc:r[4](F(r[0],w[r[0]]),F(r[1],w[r[1]]))+' = '+F(r[2],w[r[2]])}}
 const st=(pair,out,val,how,calc,label,why)=>({pair,out,val,how,calc,label,why});
 function make(t){
- const w=world(),biz=pick(BIZ),pl=pick(t.sp=='video'?['Instagram','Facebook','Meta Ads']:PLAT);let two=null;let intro=`A ${biz} runs ${/^Ins|^Fac/.test(pl)?'an '.slice(0,pl[0]=='I'?3:0)+(pl[0]=='I'?'':'a ')+pl:'a '+pl} campaign. `,text,given={},steps,ans,note='';
+ const w=world(),biz=pick(BIZ),pl=pick(t.sp=='video'?['Instagram','Facebook','Meta Ads']:PLAT);let two=null;let intro=`A ${biz} runs a ${STAGE[t.lv][2]} ${pl} campaign. `,text,given={},steps,ans,note='';
  if(!t.sp){
   t.g.forEach(k=>given[k]=w[k]);
   const target=given.V&&(t.want=='I'||t.want=='B'||t.want=='K'),s=[],verb=[];
@@ -269,11 +274,11 @@ function make(t){
   steps=[st(['CPV','view-to-click rate'],'CPC',w.CPC,'CPV ÷ view-to-click rate',`${F('CPV',cpv)} ÷ ${r}% = ${F('CPC',w.CPC)}`,'',`Pretend you got 100 video views. They cost ${F('B',cpv*100)}, and ${r} people click. Share the money between those clicks.`),step('A_CV',w)];ans=w.CPA;
  }
  text=text.replace(/\. cPA/g,'. CPA');
- return{t:t.id,sig:t.id+':'+Object.values(given).join(','),calc:steps.map(s=>s.calc).join('|'),two,text,given,steps,ans,note,want:t.want,shown:0,done:0,msg:'',cls:'',draft:''};
+ return{t:t.id,fver:2,sig:t.id+':'+Object.values(given).join(','),calc:steps.map(s=>s.calc).join('|'),two,text,given,steps,ans,note,want:t.want,shown:0,done:0,msg:'',cls:'',draft:''};
 }
 const GOAL={I:'impressions: how many times the ad is seen',K:'clicks: how many people tap the ad',V:'conversions: how many people buy',B:'the cost (budget): how much money is spent',CTR:'CTR: out of every 100 people who see the ad, how many click',CVR:'CVR: out of every 100 people who click, how many buy',CPM:'CPM: the price of 1,000 impressions',CPC:'CPC: the price of one click',CPA:'CPA: the price of one conversion (one buyer)',ROAS:'ROAS: how many times your money comes back',X:'a difference: the bigger number of conversions minus the smaller one',T:'days: how long the money must be spent to reach the target'};
 const outName=s=>s.label||NAME[s.out];
-const LV=[['1','Easy'],['2','Medium'],['3','Hard'],['4','Interview'],['0','Mixed']];
+const LV=[['1','Top of funnel'],['2','Mid of funnel'],['3','Bottom of funnel'],['4','Full funnel'],['0','Mixed']];
 // State. Same storage key as before, so earlier progress and seen questions still load.
 const KEY='adMetricsPractice1';
 let S={level:'1',find:'all',seen:[],used:[],ok:0,total:0,streak:0,best:0,by:{},view:'prac',q:null};
@@ -323,8 +328,8 @@ function stepCard(x,k,open){
  return `<div class="st"><h3>Step ${k+1}</h3><div class="calc"><div>${name} = ${how}</div>${open?`<div>${name} = ${calc}</div>`:'<div>Now you calculate it and type your answer.</div>'}</div>${x.why?`<p>${x.why}</p>`:''}</div>`;
 }
 function draw(){
- const q=S.q,full=Math.floor(q.shown/2),names=q.steps.map(outName);
- $('streak').textContent='Streak '+S.streak;$('q').innerHTML=q.text;$('map').innerHTML=map(q,full);
+ const q=S.q,full=Math.floor(q.shown/2),names=q.steps.map(outName),stg=STAGE[T[q.t].lv];
+ $('streak').textContent='Streak '+S.streak;$('stage').className='stage '+stg[1];$('stage').textContent=stg[0];$('q').innerHTML=q.text;$('map').innerHTML=map(q,full);
  $('anslab').textContent=`Type the ${NAME[q.want]}${money.includes(q.want)?' in ₹':pct.includes(q.want)?' in %':''}`;
  $('ans').value=q.draft;$('msg').textContent=q.msg;$('msg').className=q.cls;
  const end=!!q.done;$('form').hidden=$('hint').hidden=end;$('like').hidden=!end;
@@ -484,7 +489,7 @@ function start(d){
  if(o&&Array.isArray(o.seen))S={...S,...o};
  if(!['prac','form','prog'].includes(S.view))S.view='prac';if(S.by==null)S.by={};
  S.seen.forEach(x=>seen.add(x));filters();
- if(S.q&&T[S.q.t]&&(S.q.two||!['uplift','compare'].includes(T[S.q.t].sp)))draw();else fresh();
+ if(S.q&&S.q.fver==2&&T[S.q.t]&&(S.q.two||!['uplift','compare'].includes(T[S.q.t].sp)))draw();else fresh();
  show();
 }
 start();
