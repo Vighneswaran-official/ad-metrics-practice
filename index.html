@@ -76,12 +76,12 @@ main{padding:4px 16px calc(var(--navh) + 32px + var(--sb));max-width:1080px;marg
 .cal-keys button{min-height:46px;padding:6px;font-size:18px;border-radius:11px;background:var(--up)}
 .cal-keys .cal-op{color:var(--teal)}.cal-keys .cal-fn{color:var(--soft)}
 .cal-keys .pri{background:var(--yel);color:#0b1433}
-#steps{margin-top:18px;display:grid;gap:10px;align-content:start}
+#steps{margin-top:14px;display:grid;gap:10px;align-content:start}
 .st{background:var(--card);border-radius:14px;padding:16px}.st h3{font-size:17px;margin-bottom:6px}.st p{color:var(--soft)}.st p b,.st p strong{color:var(--ink)}
 .calc{background:var(--bg);border-radius:10px;padding:12px 14px;margin:8px 0 10px;font-weight:600;font-size:17px;overflow-wrap:anywhere}.calc div+div{margin-top:4px;color:var(--yel)}
 
 .empty{border:2px dashed var(--line);border-radius:14px;padding:28px 22px;color:var(--soft);display:none}
-@media(min-width:900px){.filters{grid-template-columns:1fr auto;align-items:center}.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start}#steps{margin:0}.empty{display:block}}
+@media(min-width:900px){.filters{grid-template-columns:1fr auto;align-items:center}.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start}.cal{margin-top:0}.empty{display:block}}
 </style>
 <section id="v-prac">
 <div class="filters"><div id="levels" class="seg" role="group" aria-label="Level"></div><label class="find">Find <select id="find"></select></label></div>
@@ -90,6 +90,7 @@ main{padding:4px 16px calc(var(--navh) + 32px + var(--sb));max-width:1080px;marg
 <form id="form" autocomplete="off"><label for="ans" id="anslab"></label><div class="ans"><input id="ans" inputmode="decimal" enterkeyhint="done" placeholder="Your answer"><button id="check" class="pri">Check</button></div></form>
 <p id="msg" role="status"></p>
 <div class="acts"><button id="hint"></button><button id="like">Same kind</button><button id="next"></button></div>
+</div><div>
 <div id="cal" class="cal" tabindex="0" aria-label="Calculator">
 <div class="cal-top"><span>Calculator</span><div class="cal-acts"><button type="button" id="cal-use" disabled>Use answer</button><button type="button" id="cal-tog" aria-expanded="true">Hide</button></div></div>
 <div id="cal-body">
@@ -103,7 +104,7 @@ main{padding:4px 16px calc(var(--navh) + 32px + var(--sb));max-width:1080px;marg
 </div>
 </div>
 </div>
-</div><div id="steps" aria-live="polite"></div></div>
+<div id="steps" aria-live="polite"></div></div></div>
 </section>
 
 <style>
