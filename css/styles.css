@@ -883,27 +883,26 @@ main {
   }
 
   .seg {
-    gap: 8px;
+    gap: 6px;
   }
 
   .seg button {
-    min-height: 44px;
-    padding: 8px 18px;
-    font-size: 16px;
+    min-height: 42px;
+    padding: 8px 14px;
+    font-size: 15px;
   }
 
   .filters {
-    grid-template-columns: 1fr auto;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    margin-bottom: 16px;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
   }
 
   #levels {
     display: flex;
-  }
-
-  .flt-stage {
-    display: none;
   }
 
   .flt-row {
@@ -920,11 +919,15 @@ main {
     letter-spacing: 0;
   }
 
+  .find.flt-stage {
+    display: none;
+  }
+
   .find select {
     width: auto;
-    min-width: 170px;
-    max-width: 260px;
-    font-size: 16px;
+    min-width: 150px;
+    max-width: 240px;
+    font-size: 15px;
   }
 
   .cols {

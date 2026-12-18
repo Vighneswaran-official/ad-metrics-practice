@@ -309,7 +309,7 @@
       ? `<div class="st"><h3>What do they want?</h3><p>They want ${GOAL[q.want]}.</p><p style="margin-top:6px">${names.length > 1 ? `First find ${b(names.slice(0, -1).join(', then '))}. Then find ${b(names.at(-1))}.` : 'You can get it in one step.'}</p></div>` +
         q.steps.slice(0, Math.ceil(q.shown / 2)).map((x, k) => stepCard(x, k, k < full)).join('') +
         (end && q.note ? `<div class="st"><p>${q.note}</p></div>` : '')
-      : '<div class="empty">Stuck? Press Teach me, and all the steps appear here in simple words.</div>';
+      : '<div class="empty">Press Teach me — or submit an answer — to see the step-by-step formulas here.</div>';
   }
 
   function finish(ok) {
