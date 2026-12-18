@@ -290,6 +290,7 @@
     const names = q.steps.map(outName);
     const stg = STAGE[T[q.t].lv];
     $('streak').textContent = 'Streak ' + S.streak;
+    $('nav-streak').textContent = 'Streak ' + S.streak;
     $('stage').className = 'stage ' + stg[1];
     $('stage').textContent = stg[0];
     $('q').innerHTML = q.text;
@@ -309,7 +310,7 @@
       ? `<div class="st"><h3>What do they want?</h3><p>They want ${GOAL[q.want]}.</p><p style="margin-top:6px">${names.length > 1 ? `First find ${b(names.slice(0, -1).join(', then '))}. Then find ${b(names.at(-1))}.` : 'You can get it in one step.'}</p></div>` +
         q.steps.slice(0, Math.ceil(q.shown / 2)).map((x, k) => stepCard(x, k, k < full)).join('') +
         (end && q.note ? `<div class="st"><p>${q.note}</p></div>` : '')
-      : '<div class="empty">Press Teach me — or submit an answer — to see the step-by-step formulas here.</div>';
+      : '<div class="empty"><h3>Need a hand?</h3><p>Press <strong>Teach me</strong> — or submit an answer — and each step appears here with the formula and plain-English reasoning.</p><p>Tip: Type math like <code>12000 / 24 * 1000</code> or <code>500 * 4%</code> directly in the answer box.</p></div>';
   }
 
   function finish(ok) {

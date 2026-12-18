@@ -1,13 +1,13 @@
 // Works offline after the first visit. Online visits always get the newest version.
-const CACHE = 'ad-metrics-v9';
+const CACHE = 'ad-metrics-v10';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/styles.css?v=9',
-  './js/data.js?v=9',
-  './js/math.js?v=9',
-  './js/app.js?v=9',
+  './css/styles.css?v=10',
+  './js/data.js?v=10',
+  './js/math.js?v=10',
+  './js/app.js?v=10',
   './icons/icon-192.png'
 ];
 

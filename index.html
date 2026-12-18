@@ -14,10 +14,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/styles.css?v=9">
-  <script defer src="./js/data.js?v=9"></script>
-  <script defer src="./js/math.js?v=9"></script>
-  <script defer src="./js/app.js?v=9"></script>
+  <link rel="stylesheet" href="./css/styles.css?v=10">
+  <script defer src="./js/data.js?v=10"></script>
+  <script defer src="./js/math.js?v=10"></script>
+  <script defer src="./js/app.js?v=10"></script>
 </head>
 <body>
   <header id="top">
@@ -35,7 +35,7 @@
         </div>
       </div>
       <div class="cols">
-        <div>
+        <div class="prac-card">
           <div id="stage" class="stage"></div>
           <p id="q"></p>
           <div id="map"></div>
@@ -126,6 +126,7 @@
     <button data-v="prac"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>Practise</button>
     <button data-v="form"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 18h14M9 12h6M12 9v6"/></svg>Formulas</button>
     <button data-v="prog"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-11"/></svg>Progress</button>
+    <span id="nav-streak" class="nav-streak"></span>
   </nav>
 </body>
 </html>
