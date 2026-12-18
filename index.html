@@ -62,6 +62,20 @@ main{padding:4px 16px calc(var(--navh) + 32px + var(--sb));max-width:1080px;marg
 .ans{display:flex;gap:8px}#ans{flex:1;min-height:54px;border-radius:12px;border:0;background:#fff;color:#0b1433;font-size:20px;font-weight:600;padding:8px 16px}#check{min-height:54px;padding-inline:24px}
 #msg{border-radius:12px;padding:12px 16px;margin-top:12px;font-weight:600;background:var(--card)}#msg.ok{background:var(--teal);color:#0b1433}#msg.no{color:var(--red)}#msg:empty{display:none}
 .acts{display:flex;gap:8px;margin-top:12px}.acts button{flex:1}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:14px}
+.cal-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cal-top>span{font-size:15px;font-weight:600;color:var(--soft)}
+.cal-acts{display:flex;gap:6px}
+.cal-acts button{min-height:36px;padding:6px 12px;font-size:14px;border-radius:10px}
+#cal-use{background:var(--teal);color:#0b1433}
+#cal-body{margin-top:10px}
+.cal-scr{background:var(--bg);border-radius:12px;padding:10px 14px;text-align:right;margin-bottom:8px;overflow:hidden}
+.cal-exp{min-height:1.3em;font-size:14px;color:var(--soft);white-space:nowrap;overflow-x:auto;scrollbar-width:none}.cal-exp::-webkit-scrollbar{display:none}
+.cal-val{font-size:clamp(22px,5vw,28px);color:var(--ink);white-space:nowrap;overflow-x:auto;scrollbar-width:none}.cal-val.err{color:var(--red);font-size:18px}.cal-val::-webkit-scrollbar{display:none}
+.cal-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cal-keys button{min-height:46px;padding:6px;font-size:18px;border-radius:11px;background:var(--up)}
+.cal-keys .cal-op{color:var(--teal)}.cal-keys .cal-fn{color:var(--soft)}
+.cal-keys .pri{background:var(--yel);color:#0b1433}
 #steps{margin-top:18px;display:grid;gap:10px;align-content:start}
 .st{background:var(--card);border-radius:14px;padding:16px}.st h3{font-size:17px;margin-bottom:6px}.st p{color:var(--soft)}.st p b,.st p strong{color:var(--ink)}
 .calc{background:var(--bg);border-radius:10px;padding:12px 14px;margin:8px 0 10px;font-weight:600;font-size:17px;overflow-wrap:anywhere}.calc div+div{margin-top:4px;color:var(--yel)}
@@ -76,6 +90,19 @@ main{padding:4px 16px calc(var(--navh) + 32px + var(--sb));max-width:1080px;marg
 <form id="form" autocomplete="off"><label for="ans" id="anslab"></label><div class="ans"><input id="ans" inputmode="decimal" enterkeyhint="done" placeholder="Your answer"><button id="check" class="pri">Check</button></div></form>
 <p id="msg" role="status"></p>
 <div class="acts"><button id="hint"></button><button id="like">Same kind</button><button id="next"></button></div>
+<div id="cal" class="cal" tabindex="0" aria-label="Calculator">
+<div class="cal-top"><span>Calculator</span><div class="cal-acts"><button type="button" id="cal-use" disabled>Use answer</button><button type="button" id="cal-tog" aria-expanded="true">Hide</button></div></div>
+<div id="cal-body">
+<div class="cal-scr" aria-live="polite"><div id="cal-exp" class="cal-exp"></div><div id="cal-val" class="cal-val n">0</div></div>
+<div id="cal-keys" class="cal-keys">
+<button type="button" data-k="C" class="cal-fn">C</button><button type="button" data-k="B" class="cal-fn" aria-label="Backspace">⌫</button><button type="button" data-k="%" class="cal-op">%</button><button type="button" data-k="÷" class="cal-op">÷</button>
+<button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="×" class="cal-op">×</button>
+<button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="−" class="cal-op">−</button>
+<button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="+" class="cal-op">+</button>
+<button type="button" data-k="0">0</button><button type="button" data-k=".">.</button><button type="button" data-k="000">000</button><button type="button" data-k="=" class="pri">=</button>
+</div>
+</div>
+</div>
 </div><div id="steps" aria-live="polite"></div></div>
 </section>
 
@@ -302,6 +329,7 @@ function draw(){
  const end=!!q.done;$('form').hidden=$('hint').hidden=end;$('like').hidden=!end;
  $('next').textContent=end?'Next question':'Skip';$('next').className=end?'pri':'';
  $('hint').textContent=q.plan?'Show answer':'Teach me';
+ $('cal-use').disabled=end||calVal==null;
  $('steps').innerHTML=q.plan?`<div class="st"><h3>What do they want?</h3><p>They want ${GOAL[q.want]}.</p><p style="margin-top:6px">${names.length>1?`First find ${b(names.slice(0,-1).join(', then '))}. Then find ${b(names.at(-1))}.`:'You can get it in one step.'}</p></div>`+q.steps.slice(0,Math.ceil(q.shown/2)).map((x,k)=>stepCard(x,k,k<full)).join('')+(end&&q.note?`<div class="st"><p>${q.note}</p></div>`:''):'<div class="empty">Stuck? Press Teach me, and all the steps appear here in simple words.</div>';
 
 }
@@ -325,6 +353,71 @@ $('hint').addEventListener('click',()=>{
 $('next').addEventListener('click',()=>fresh());$('like').addEventListener('click',()=>fresh(S.q.t));
 $('levels').addEventListener('click',e=>{const l=e.target.dataset.l;if(l&&l!=S.level){S.level=l;filters();fresh()}});
 $('find').addEventListener('change',e=>{S.find=e.target.value;fresh()});
+
+// Calculator
+let calExp='',calVal=null,calErr='';
+const calFmt=v=>Number(v.toPrecision(12)).toLocaleString('en-IN',{maximumFractionDigits:4});
+const calRaw=v=>String(Number(v.toPrecision(12)));
+function calEval(s){
+ const t=s.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').match(/\d*\.?\d+(?:e[+-]?\d+)?|[+\-*/%]/gi);
+ if(!t)return null;
+ let i=0;
+ const num=()=>{
+  let sign=1;
+  while(t[i]=='+'||t[i]=='-'){if(t[i]=='-')sign=-sign;i++}
+  const tok=t[i++];
+  if(!tok||!/^\d*\.?\d+(?:e[+-]?\d+)?$/i.test(tok)||tok=='.')return NaN;
+  let v=sign*Number(tok);
+  while(t[i]=='%'){v/=100;i++}
+  return v;
+ };
+ const term=()=>{let v=num();while(t[i]=='*'||t[i]=='/'){const op=t[i++],r=num();v=op=='*'?v*r:v/r}return v};
+ const expr=()=>{let v=term();while(t[i]=='+'||t[i]=='-'){const op=t[i++],r=term();v=op=='+'?v+r:v-r}return v};
+ const v=expr();
+ return i==t.length?v:NaN;
+}
+function calDraw(){
+ const pre=calExp.replace(/[+−×÷]+$/,''),v=pre&&pre!='−'?calEval(pre):null;
+ calVal=v!=null&&Number.isFinite(v)?v:null;
+ $('cal-exp').textContent=calExp;$('cal-exp').scrollLeft=$('cal-exp').scrollWidth;
+ $('cal-val').textContent=calErr||(calVal!=null?calFmt(calVal):v!=null?'Can’t divide by 0':'0');
+ $('cal-val').classList.toggle('err',!!calErr||(v!=null&&calVal==null));
+ $('cal-use').disabled=!!S.q?.done||calVal==null;
+}
+function calKey(k){
+ calErr='';
+ if(k=='C'){calExp='';calDraw();return}
+ if(k=='B'){calExp=calExp.slice(0,-1);calDraw();return}
+ if(k=='='){
+  const pre=calExp.replace(/[+−×÷]+$/,'');if(!pre||pre=='−')return;
+  const v=calEval(pre);
+  if(v!=null&&Number.isFinite(v))calExp=calRaw(v);else calErr='Can’t divide by 0';
+  calDraw();return;
+ }
+ if('+−×÷'.includes(k)){
+  if(!calExp){if(k=='−')calExp=k}
+  else if(calExp!='−')calExp=/[+−×÷]$/.test(calExp)?calExp.slice(0,-1)+k:calExp+k;
+ }else if(k=='%'){
+  if(/[\d%]$/.test(calExp))calExp+='%';
+ }else if(k=='.'){
+  if(calExp.endsWith('%'))calExp+='×0.';
+  else{const seg=calExp.split(/[+−×÷%]/).pop();if(!seg.includes('.'))calExp+=seg?'.':'0.'}
+ }else{
+  if(calExp.endsWith('%'))calExp+='×';
+  const seg=calExp.split(/[+−×÷%]/).pop();
+  if(seg=='0'){if(k!='0'&&k!='000')calExp=calExp.slice(0,-1)+k}
+  else calExp+=k=='000'&&!seg?'0':k;
+ }
+ calDraw();
+}
+$('cal-keys').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)calKey(b.dataset.k)});
+$('cal-use').addEventListener('click',()=>{if(calVal==null||S.q?.done)return;$('ans').value=calRaw(calVal);S.q.draft=$('ans').value;save();if(desk())$('ans').focus({preventScroll:true})});
+$('cal-tog').addEventListener('click',()=>{const hide=$('cal-body').hidden=!$('cal-body').hidden;$('cal-tog').textContent=hide?'Show':'Hide';$('cal-tog').setAttribute('aria-expanded',String(!hide))});
+$('cal').addEventListener('keydown',e=>{
+ const map={'+':'+','-':'−','*':'×','/':'÷','%':'%','.':'.',Enter:'=', '=':'=',Backspace:'B',Escape:'C',Delete:'C'};
+ const k=/^[0-9]$/.test(e.key)?e.key:map[e.key];
+ if(k){e.preventDefault();calKey(k)}
+});
 
 // Formulas: each one written three ways, nothing else
 const FX=[
