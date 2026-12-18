@@ -1,452 +1,128 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ad metrics practice</title>
-<meta name="theme-color" content="#0b1433">
-<meta name="description" content="Practise Meta Ads and Google Ads formulas with a new question every time.">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Ad metrics"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#0b1433;--card:#141f4b;--up:#1d2a5e;--ink:#f4f6ff;--soft:#b4bfe8;--line:#2a3870;--blue:#4a5fe8;--teal:#4fc1c6;--yel:#f7e463;--red:#ff9480;--navh:64px;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;scroll-padding:calc(70px + var(--st)) 0 90px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.n{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.15;margin:0}
-p{margin:0}button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:48px;border:0;border-radius:12px;background:var(--up);padding:10px 18px;font-weight:600}
-button:active{transform:scale(.98)}button:disabled{opacity:.4;cursor:default}
-.pri{background:var(--yel);color:#0b1433}
-:focus-visible{outline:3px solid var(--teal);outline-offset:2px}[hidden]{display:none!important}
-#top{position:sticky;top:0;z-index:3;background:var(--bg);padding:calc(10px + var(--st)) 16px 10px;display:flex;align-items:center;justify-content:space-between;min-height:calc(56px + var(--st))}
-#top h1{font-size:20px}#streak{background:var(--card);border-radius:99px;padding:5px 14px;font-size:14px;font-weight:600}
-#nav{position:fixed;inset:auto 0 0;z-index:3;display:flex;background:#101a42;border-top:1px solid var(--line);padding:6px 8px calc(6px + var(--sb))}
-#nav button{flex:1;min-height:52px;background:none;color:var(--soft);font-size:13px;padding:4px;display:grid;justify-items:center;gap:2px}
-#nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#nav [aria-current]{color:var(--yel)}.typing #nav{display:none}
-main{padding:4px 16px calc(var(--navh) + 32px + var(--sb));max-width:1080px;margin:auto}
-.seg{display:flex;gap:6px;overflow-x:auto;margin-inline:-16px;padding:4px 16px;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
-.seg button{flex:none;min-height:44px;border-radius:99px;background:var(--card);color:var(--soft);padding:8px 18px}
-.seg [aria-pressed=true]{background:var(--teal);color:#0b1433}
-@media(min-width:900px){
- #top{display:none}body{padding-left:216px}
- #nav{inset:0 auto 0 0;width:216px;flex-direction:column;border:0;border-right:1px solid var(--line);padding:24px 14px;gap:6px}
- #nav::before{content:"Ad metrics practice";font:800 21px/1.2 "Red Hat Display",sans-serif;padding:0 10px 18px}
- #nav button{flex:none;display:flex;align-items:center;gap:12px;font-size:16px;padding:10px 14px;min-height:50px}
- #nav [aria-current]{background:var(--up)}.typing #nav{display:flex}
- main{padding:28px 32px 48px}.seg{margin:0;padding-inline:0;flex-wrap:wrap}
-}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}button:active{transform:none}}
-</style></head><body>
-<header id="top"><h1>Ad metrics practice</h1><span id="streak"></span></header>
-<main>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Ad metrics practice</title>
+  <meta name="theme-color" content="#0b1433">
+  <meta name="description" content="Practise Meta Ads and Google Ads formulas with a new question every time.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Ad metrics">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script defer src="./js/data.js"></script>
+  <script defer src="./js/math.js"></script>
+  <script defer src="./js/app.js"></script>
+</head>
+<body>
+  <header id="top">
+    <h1>Ad metrics practice</h1>
+    <span id="streak"></span>
+  </header>
 
-<style>
-.filters{display:grid;gap:10px;margin-bottom:16px}
-.find{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:15px}
-.find select{flex:1;max-width:260px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;font-size:16px}
-#stage{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.02em;padding:4px 12px;border-radius:99px;margin-bottom:10px}
-.s1{background:var(--blue);color:#fff}.s2{background:var(--teal);color:#0b1433}.s3{background:var(--yel);color:#0b1433}.s4{background:var(--up);color:var(--ink);border:1px solid var(--line)}
-#q{font-size:clamp(19px,2.2vw,23px);line-height:1.45;font-weight:500;margin-bottom:16px}#q strong{color:var(--yel);font-weight:600}
-.rates{display:grid;grid-template-columns:repeat(6,1fr);margin-bottom:6px}
-.rates span{grid-column:2/4;justify-self:center;background:var(--up);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap;color:var(--soft)}.rates span+span{grid-column:4/6}
-.rates b{color:var(--ink)}
-.fun{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.fun>div{border-radius:14px;overflow:hidden;background:var(--card);text-align:center;display:grid}
-.cell{padding:12px 4px;font-size:13px;line-height:1.3}.cell .n{display:block;font-size:clamp(17px,4.6vw,24px);min-height:1.2em;margin-top:3px}
-.I{background:var(--blue);color:#fff}.K{background:var(--teal);color:#0b1433}.V{background:var(--yel);color:#0b1433}
-.cost{color:var(--soft);padding-block:9px}.cost .n{font-size:clamp(15px,4vw,18px);color:var(--ink)}
-.want{box-shadow:inset 0 0 0 3px var(--red);border-radius:12px}.cell.want .n{font-size:clamp(15px,4vw,18px)}
-.hot{animation:pop .5s}@keyframes pop{50%{transform:scale(1.08)}}
-.more{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.more .cell{flex:1 1 30%;background:var(--card);border-radius:14px;text-align:center}
-.vs{width:100%;border-collapse:separate;border-spacing:0 4px;text-align:center}.vs th{font-weight:600;font-size:14px;padding:8px 6px}.vs tbody th{width:34%;border-radius:10px 0 0 10px;text-align:left;padding-left:12px}.vs td{background:var(--card);padding:8px 6px;font-weight:600}.vs td:last-child{border-radius:0 10px 10px 0}.vs .B{background:var(--up)}
-#form{margin-top:18px}#form label{font-size:15px;color:var(--soft);display:block;margin-bottom:6px}
-.ans{display:flex;gap:8px}#ans{flex:1;min-height:54px;border-radius:12px;border:0;background:#fff;color:#0b1433;font-size:20px;font-weight:600;padding:8px 16px}#check{min-height:54px;padding-inline:24px}
-#ans-pre{margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}#ans-pre:empty{display:none}
-#ans-pre button{min-height:36px;padding:6px 12px;font-size:15px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--teal)}
-#ans-pre .err{color:var(--red);font-size:14px;font-weight:600}
-#msg{border-radius:12px;padding:12px 16px;margin-top:12px;font-weight:600;background:var(--card)}#msg.ok{background:var(--teal);color:#0b1433}#msg.no{color:var(--red)}#msg:empty{display:none}
-.acts{display:flex;gap:8px;margin-top:12px}.acts button{flex:1}
-#steps{margin-top:18px;display:grid;gap:10px;align-content:start}
-.st{background:var(--card);border-radius:14px;padding:16px}.st h3{font-size:17px;margin-bottom:6px}.st p{color:var(--soft)}.st p b,.st p strong{color:var(--ink)}
-.calc{background:var(--bg);border-radius:10px;padding:12px 14px;margin:8px 0 10px;font-weight:600;font-size:17px;overflow-wrap:anywhere}.calc div+div{margin-top:4px;color:var(--yel)}
+  <main>
+    <section id="v-prac">
+      <div class="filters">
+        <div id="levels" class="seg" role="group" aria-label="Funnel stage"></div>
+        <label class="find">Find <select id="find"></select></label>
+      </div>
+      <div class="cols">
+        <div>
+          <div id="stage" class="stage"></div>
+          <p id="q"></p>
+          <div id="map"></div>
+          <form id="form" autocomplete="off">
+            <label for="ans" id="anslab"></label>
+            <div class="ans">
+              <input id="ans" inputmode="text" enterkeyhint="done" placeholder="Number or math (e.g. 12000 / 24)">
+              <button id="check" class="pri">Check</button>
+            </div>
+            <div id="ans-pre" aria-live="polite"></div>
+          </form>
+          <p id="msg" role="status"></p>
+          <div class="acts">
+            <button id="hint"></button>
+            <button id="like">Same kind</button>
+            <button id="next"></button>
+          </div>
+        </div>
+        <div id="steps" aria-live="polite"></div>
+      </div>
+    </section>
 
-.empty{border:2px dashed var(--line);border-radius:14px;padding:28px 22px;color:var(--soft);display:none}
-@media(min-width:900px){.filters{grid-template-columns:1fr auto;align-items:center}.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start}#steps{margin:0}.empty{display:block}}
-</style>
-<section id="v-prac">
-<div class="filters"><div id="levels" class="seg" role="group" aria-label="Funnel stage"></div><label class="find">Find <select id="find"></select></label></div>
-<div class="cols"><div>
-<div id="stage" class="stage"></div><p id="q"></p><div id="map"></div>
-<form id="form" autocomplete="off"><label for="ans" id="anslab"></label><div class="ans"><input id="ans" inputmode="text" enterkeyhint="done" placeholder="Number or math (e.g. 12000 / 24)"><button id="check" class="pri">Check</button></div><div id="ans-pre" aria-live="polite"></div></form>
-<p id="msg" role="status"></p>
-<div class="acts"><button id="hint"></button><button id="like">Same kind</button><button id="next"></button></div>
-</div><div id="steps" aria-live="polite"></div></div>
-</section>
+    <section id="v-form" hidden>
+      <h2 class="ttl">Formulas</h2>
+      <div id="sub" class="seg" role="group" aria-label="Formulas or tricks">
+        <button data-s="gl">At a glance</button>
+        <button data-s="fx">Full list</button>
+        <button data-s="tr">Tricks</button>
+      </div>
+      <div id="s-gl">
+        <div id="six">
+          <p><b>CPC</b><span>= Cost ÷ Clicks</span></p>
+          <p><b>CPA</b><span>= Cost ÷ Conversions</span></p>
+          <p><b>CPM</b><span>= Cost ÷ Impressions × 1000</span></p>
+          <p><b>CTR</b><span>= Clicks ÷ Impressions × 100</span></p>
+          <p><b>CVR</b><span>= Conversions ÷ Clicks × 100</span></p>
+          <p><b>ROAS</b><span>= Revenue ÷ Cost</span></p>
+        </div>
+      </div>
+      <div id="s-tr" hidden>
+        <div class="card">
+          <h3>1. Find two words</h3>
+          <p>Two words in the question tell you the formula.</p>
+          <div id="pairs"></div>
+        </div>
+        <div class="card">
+          <h3>2. Look for money</h3>
+          <div class="rw"><span>No ₹ in the question</span><b>CTR or CVR</b></div>
+          <div class="rw"><span>₹ in the question</span><b>CPC, CPA,<br>CPM or ROAS</b></div>
+        </div>
+        <div class="card">
+          <h3>3. Multiply or divide?</h3>
+          <p>For CTR and CVR, ask: is the number I need smaller or bigger?</p>
+          <div class="rw"><span>Smaller number<small>500 clicks, CVR 4%. Conversions = 500 × 0.04 = 20</small></span><b>Multiply</b></div>
+          <div class="rw"><span>Bigger number<small>20 conversions, CVR 4%. Clicks = 20 ÷ 0.04 = 500</small></span><b>Divide</b></div>
+        </div>
+        <div class="card">
+          <h3>4. Other words for conversions</h3>
+          <p style="margin:0">Sales, orders, sign-ups, leads, bookings and installs are all conversions.</p>
+        </div>
+        <div class="card">
+          <h3>Now you try: which formula?</h3>
+          <p>Do not calculate. Only choose the formula.</p>
+          <p id="gq"></p>
+          <div id="gb"></div>
+          <p id="gm" role="status"></p>
+          <button id="gn" class="pri">Next</button>
+        </div>
+      </div>
+      <div id="s-fx">
+        <div id="fx" class="grid"></div>
+        <p class="tip">When you use CTR or CVR to find another number, 2% is 0.02.</p>
+        <h2 class="sub">When you have only metrics</h2>
+        <div id="fx2" class="grid"></div>
+      </div>
+    </section>
 
-<style>
-.ttl{font-size:26px;margin:8px 0 14px}.sub{font-size:20px;margin:28px 0 12px}
-.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
-.fc{background:var(--card);border-radius:16px;padding:16px 18px}.fc h3{font-size:22px;color:var(--yel);margin-bottom:8px}
-.fc p{font-size:17px;padding:9px 0;border-top:1px solid var(--line)}.fc p b{font-weight:600;color:var(--teal)}
-.tip{color:var(--soft);margin-top:14px;max-width:60ch;font-size:15px}
-</style>
-<style>
-#sub{margin-bottom:16px}.card{background:var(--card);border-radius:16px;padding:18px;margin-bottom:12px;max-width:720px}.card h3{font-size:20px;margin-bottom:6px}.card>p{color:var(--soft);margin-bottom:10px}
-.rw{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line);padding:11px 0;font-size:17px}.rw b{color:var(--yel);font-size:19px}.rw:last-child{padding-bottom:0}
-.rw span{color:var(--ink)}.rw small{display:block;color:var(--soft);font-size:15px}.rw>b{flex:none;text-align:right}
-#gq{font-size:19px;line-height:1.45;font-weight:500;color:var(--ink)!important;min-height:3em;margin-bottom:14px!important}
-#gb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#gb button{font-size:18px;min-height:54px}#gb .ok{background:var(--teal);color:#0b1433;opacity:1}
-#gm{margin:14px 0 0!important;min-height:4.6em;color:var(--ink)!important}#gm b{color:var(--yel)}#gn{width:100%}
-</style>
-<section id="v-form" hidden><h2 class="ttl">Formulas</h2>
-<div id="sub" class="seg" role="group" aria-label="Formulas or tricks"><button data-s="gl">At a glance</button><button data-s="fx">Full list</button><button data-s="tr">Tricks</button></div>
-<style>
-#six{background:var(--card);border-radius:16px;padding:6px 18px;max-width:720px}
-#six p{display:grid;grid-template-columns:3.6em 1fr;align-items:center;padding:15px 0;font-size:clamp(16px,4.4vw,20px);font-weight:500}#six p+p{border-top:1px solid var(--line)}#six b{color:var(--yel);font-size:1.1em}
-</style>
-<div id="s-gl"><div id="six"><p><b>CPC</b><span>= Cost ÷ Clicks</span></p><p><b>CPA</b><span>= Cost ÷ Conversions</span></p><p><b>CPM</b><span>= Cost ÷ Impressions × 1000</span></p><p><b>CTR</b><span>= Clicks ÷ Impressions × 100</span></p><p><b>CVR</b><span>= Conversions ÷ Clicks × 100</span></p><p><b>ROAS</b><span>= Revenue ÷ Cost</span></p></div></div>
-<div id="s-tr" hidden>
-<div class="card"><h3>1. Find two words</h3><p>Two words in the question tell you the formula.</p><div id="pairs"></div></div>
-<div class="card"><h3>2. Look for money</h3><div class="rw"><span>No ₹ in the question</span><b>CTR or CVR</b></div><div class="rw"><span>₹ in the question</span><b>CPC, CPA,<br>CPM or ROAS</b></div></div>
-<div class="card"><h3>3. Multiply or divide?</h3><p>For CTR and CVR, ask: is the number I need smaller or bigger?</p><div class="rw"><span>Smaller number<small>500 clicks, CVR 4%. Conversions = 500 × 0.04 = 20</small></span><b>Multiply</b></div><div class="rw"><span>Bigger number<small>20 conversions, CVR 4%. Clicks = 20 ÷ 0.04 = 500</small></span><b>Divide</b></div></div>
-<div class="card"><h3>4. Other words for conversions</h3><p style="margin:0">Sales, orders, sign-ups, leads, bookings and installs are all conversions.</p></div>
-<div class="card"><h3>Now you try: which formula?</h3><p>Do not calculate. Only choose the formula.</p><p id="gq"></p><div id="gb"></div><p id="gm" role="status"></p><button id="gn" class="pri">Next</button></div>
-</div>
-<div id="s-fx"><div id="fx" class="grid"></div>
-<p class="tip">When you use CTR or CVR to find another number, 2% is 0.02.</p>
-<h2 class="sub">When you have only metrics</h2><div id="fx2" class="grid"></div></div></section>
+    <section id="v-prog" hidden>
+      <h2 class="ttl">Progress</h2>
+      <div class="big" id="nums"></div>
+      <div id="bars"></div>
+      <button id="reset">Reset score</button>
+      <p class="tip">Your progress is saved in this browser only. A question you have seen does not come back here, even after a reset. Businesses and figures are made up for practice.</p>
+    </section>
+  </main>
 
-<style>
-.big{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:720px}.big div{background:var(--card);border-radius:14px;padding:18px}.big .n{display:block;font-size:34px}.big span{color:var(--soft)}
-#bars{max-width:720px;display:grid;gap:14px;margin:24px 0}#bars .t{display:flex;justify-content:space-between;margin-bottom:6px}#bars .b{height:12px;border-radius:9px;background:var(--card);overflow:hidden}#bars i{display:block;height:100%;background:var(--teal);border-radius:9px}
-@media(min-width:600px){.big{grid-template-columns:repeat(4,1fr)}}
-</style>
-<section id="v-prog" hidden><h2 class="ttl">Progress</h2><div class="big" id="nums"></div><div id="bars"></div>
-<button id="reset">Reset score</button><p class="tip">Your progress is saved in this browser only. A question you have seen does not come back here, even after a reset. Businesses and figures are made up for practice.</p></section>
-</main>
-<nav id="nav" aria-label="Main"><button data-v="prac"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>Practise</button><button data-v="form"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 18h14M9 12h6M12 9v6"/></svg>Formulas</button><button data-v="prog"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-11"/></svg>Progress</button></nav>
-<script>
-{
-const $=i=>document.getElementById(i),pick=a=>a[Math.floor(Math.random()*a.length)],r2=x=>Math.round((x+Number.EPSILON)*100)/100;
-const N=x=>x.toLocaleString('en-IN',{maximumFractionDigits:2});
-const NAME={I:'impressions',K:'clicks',V:'conversions',B:'cost',CTR:'CTR',CVR:'CVR',CPM:'CPM',CPC:'CPC',CPA:'CPA',AOV:'order value',ROAS:'ROAS',X:'extra conversions',T:'days',CPV:'CPV',VTR:'view-to-click rate'};
-const cap=s=>s[0].toUpperCase()+s.slice(1);
-const money=['B','CPM','CPC','CPA','AOV','CPV'],pct=['CTR','CVR','VTR'];
-const F=(k,v)=>money.includes(k)?'₹'+N(v):pct.includes(k)?N(v)+'%':N(v);
-// id: [first input, second input, output, how it is solved, calculation text]
-const R={
- I_BM:['B','CPM','I','Cost ÷ CPM × 1000',(a,b)=>`${a} ÷ ${b} × 1000`],
- K_BC:['B','CPC','K','Cost ÷ CPC',(a,b)=>`${a} ÷ ${b}`],
- V_BA:['B','CPA','V','Cost ÷ CPA',(a,b)=>`${a} ÷ ${b}`],
- K_IR:['I','CTR','K','Impressions × CTR',(a,b)=>`${a} × ${b}`],
- V_KC:['K','CVR','V','Clicks × CVR',(a,b)=>`${a} × ${b}`],
- K_VC:['V','CVR','K','Conversions ÷ CVR',(a,b)=>`${a} ÷ ${b}`],
- I_KR:['K','CTR','I','Clicks ÷ CTR',(a,b)=>`${a} ÷ ${b}`],
- B_KC:['K','CPC','B','Clicks × CPC',(a,b)=>`${a} × ${b}`],
- B_IM:['I','CPM','B','Impressions ÷ 1000 × CPM',(a,b)=>`${a} ÷ 1000 × ${b}`],
- B_VA:['V','CPA','B','Conversions × CPA',(a,b)=>`${a} × ${b}`],
- A_CV:['CPC','CVR','CPA','CPC ÷ CVR',(a,b)=>`${a} ÷ ${b}`],
- C_AV:['CPA','CVR','CPC','CPA × CVR',(a,b)=>`${a} × ${b}`],
- M_CR:['CPC','CTR','CPM','CPC × CTR × 1000',(a,b)=>`${a} × ${b} × 1000`],
- C_MR:['CPM','CTR','CPC','CPM ÷ 1000 ÷ CTR',(a,b)=>`${a} ÷ 1000 ÷ ${b}`],
- R_IK:['K','I','CTR','Clicks ÷ Impressions × 100',(a,b)=>`${a} ÷ ${b} × 100`],
- R_KV:['V','K','CVR','Conversions ÷ Clicks × 100',(a,b)=>`${a} ÷ ${b} × 100`],
- C_BK:['B','K','CPC','Cost ÷ Clicks',(a,b)=>`${a} ÷ ${b}`],
- M_BI:['B','I','CPM','Cost ÷ Impressions × 1000',(a,b)=>`${a} ÷ ${b} × 1000`],
- A_BV:['B','V','CPA','Cost ÷ Conversions',(a,b)=>`${a} ÷ ${b}`],
- S_OA:['AOV','CPA','ROAS','Order value ÷ CPA',(a,b)=>`${a} ÷ ${b}`]
-};
-// funnel stage (1=Top, 2=Mid, 3=Bottom, 4=Full), given, path of pairs, optional extra number that is not needed
-const STAGE={1:['Top of funnel · Awareness','s1','top-of-funnel awareness'],2:['Mid of funnel · Consideration','s2','mid-of-funnel consideration'],3:['Bottom of funnel · Conversion','s3','bottom-of-funnel conversion'],4:['Full funnel · End-to-end','s4','full-funnel']};
-const T=[
- ...['I_BM','B_IM','M_BI','R_IK','K_IR','I_KR','M_CR'].map(p=>[1,R[p].slice(0,2),[p]]),
- [1,['B','CPM','CTR'],['I_BM','K_IR']],[1,['K','CTR','CPM'],['I_KR','B_IM']],
- ...['K_BC','B_KC','C_BK','R_KV','V_KC','K_VC','C_MR','C_AV'].map(p=>[2,R[p].slice(0,2),[p]]),
- [2,['B','CPC','CVR'],['K_BC','V_KC']],[2,['I','CTR','CVR'],['K_IR','V_KC']],[2,['V','CVR','CPC'],['K_VC','B_KC']],[2,['B','CPC','CTR'],['K_BC','I_KR']],
- ...['V_BA','B_VA','A_BV','A_CV','S_OA'].map(p=>[3,R[p].slice(0,2),[p]]),
- [3,['B','CPA','CVR'],['V_BA','K_VC']],[3,['CPC','CVR','AOV'],['A_CV','S_OA']],[3,['CPM','CTR','CVR'],['C_MR','A_CV']],
- [3,'uplift'],[3,'compare'],[3,'days'],
- [4,['B','CPM','CTR','CVR'],['I_BM','K_IR','V_KC']],[4,['V','CVR','CTR','CPM'],['K_VC','I_KR','B_IM']],
- [4,['B','CPA','CVR','CTR'],['V_BA','K_VC','I_KR']],[4,['I','CTR','CVR','CPA'],['K_IR','V_KC','B_VA']],
- [4,['CPM','CTR','CVR','AOV'],['C_MR','A_CV','S_OA']],[4,['I','CPM','CTR','CVR'],['B_IM','K_IR','V_KC','A_BV']],
- [4,['CPA','CVR','CTR'],['C_AV','M_CR']],[4,['B','CPC','CTR','CVR'],['K_BC','V_KC'],'CTR'],[4,['CTR','CPC','CVR'],['A_CV'],'CTR'],[4,['V','CVR','CPC','CTR'],['K_VC','B_KC'],'CTR'],
- [4,'daily'],[4,'video']
-].map((t,i)=>({id:i,lv:t[0],g:t[1],p:t[2],extra:t[3],sp:typeof t[1]=='string'?t[1]:'',want:t[2]?R[t[2].at(-1)][2]:{daily:'V',uplift:'X',compare:'X',days:'T',video:'CPA'}[t[1]]}));
-const CTRS=[.4,.5,.6,.8,1,1.2,1.25,1.5,1.6,1.8,2,2.2,2.4,2.5,2.8,3,3.2,3.5,3.6,4,4.5,4.8,5,6],CVRS=[1,1.2,1.5,1.6,2,2.4,2.5,3,3.2,3.5,3.6,4,4.5,4.8,5,6,7,7.5,8,9,10,12,15];
-const int=x=>Math.abs(x-Math.round(x))<1e-7;
-function world(){
- for(;;){
-  const CTR=pick(CTRS),CVR=pick(CVRS),K=50*(1+Math.floor(Math.random()*200)),CPC=4+Math.floor(Math.random()*147);
-  const V=K*CVR/100,I=K*100/CTR,CPA=CPC*100/CVR,ROAS=pick([1.5,2,2.5,3,3.5,4,5,6]);
-  if(!int(V)||!int(I/100)||!int(CPA)||!int(CPA*ROAS)||!int(CPC*CTR*10)||V<3)continue;
-  return{CTR,CVR,K,CPC,V:Math.round(V),I:Math.round(I),CPA:Math.round(CPA),ROAS,AOV:Math.round(CPA*ROAS),CPM:Math.round(CPC*CTR*10),B:K*CPC};
- }
-}
-const BIZ=['skincare brand','coding course','gym','wedding photographer','shoe store','meal-planning app','travel agency','dental clinic','furniture shop','coffee brand','language school','jewellery store','pet food brand','real estate firm','yoga studio','mobile game','bakery','clothing label'];
-const PLAT=['Meta Ads','Google Ads','Instagram','Facebook','Google Search'];
-const b=s=>`<strong>${s}</strong>`,list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
-const ASK={I:'How many impressions',K:'How many clicks',V:'How many conversions',B:'How much budget',CTR:'What is the CTR?',CVR:'What is the conversion rate (CVR)?',CPM:'What is the CPM?',CPC:'What is the CPC?',CPA:'What is the CPA?',ROAS:'What is the ROAS?'};
-const p100=(v,who,act)=>`${N(v)}% means ${N(v)} out of every 100 ${who} ${act}.`;
-const WHY={
- I_BM:w=>`Views come in bags of 1,000, and one bag costs ${F('B',w.CPM)}. How many bags can you buy with ${F('B',w.B)}? Then count 1,000 views for each bag.`,
- K_BC:w=>`One click costs ${F('B',w.CPC)}, just like a sweet with a price tag. How many can you buy with ${F('B',w.B)}?`,
- V_BA:w=>`One sale costs you ${F('B',w.CPA)}. How many sales can ${F('B',w.B)} pay for?`,
- K_IR:w=>`${p100(w.CTR,'people who see the ad','click')} There are ${N(w.I/100)} hundreds in ${N(w.I)}, so take ${N(w.CTR)} from each hundred.`,
- V_KC:w=>`${p100(w.CVR,'people who click','buy')} There are ${N(w.K/100)} hundreds in ${N(w.K)}, so take ${N(w.CVR)} from each hundred.`,
- K_VC:w=>`We are walking backwards. ${p100(w.CVR,'people who click','buy')} How many groups of 100 clicks do you need to get ${N(w.V)} buyers? The answer must be bigger than ${N(w.V)}.`,
- I_KR:w=>`We are walking backwards. ${p100(w.CTR,'people who see the ad','click')} How many groups of 100 people do you need to get ${N(w.K)} clicks? The answer must be bigger than ${N(w.K)}.`,
- B_KC:w=>`One click costs ${F('B',w.CPC)}. You are paying for ${N(w.K)} of them.`,
- B_IM:w=>`Put the views in bags of 1,000. That makes ${N(w.I/1000)} bags, and each bag costs ${F('B',w.CPM)}.`,
- B_VA:w=>`One sale costs ${F('B',w.CPA)}. You are paying for ${N(w.V)} of them.`,
- A_CV:w=>{const n=w.CVR%1?1000:100,v=Math.round(w.CVR*n/100);return`Pretend you got ${N(n)} clicks. They cost ${F('B',w.CPC*n)}, and ${v==1?'1 person buys. So that one buyer costs all of it.':`${v} people buy. Share ${F('B',w.CPC*n)} between the ${v} buyers.`}`},
- C_AV:w=>{const n=w.CVR%1?1000:100,v=Math.round(w.CVR*n/100);return`Pretend you got ${N(n)} clicks. ${v==1?'1 person buys':v+' people buy'}, and each buyer costs ${F('B',w.CPA)}, so you spend ${F('B',w.CPA*v)}. Share that between the ${N(n)} clicks.`},
- M_CR:w=>`Pretend 1,000 people see the ad. ${N(w.CTR*10)} of them click, and each click costs ${F('B',w.CPC)}. The total is the CPM.`,
- C_MR:w=>`Pretend 1,000 people see the ad. That costs ${F('B',w.CPM)}, and ${N(w.CTR*10)} of them click. Share the money between those clicks.`,
- R_IK:w=>`${N(w.I)} people saw the ad and ${N(w.K)} clicked. If only 100 people saw it, how many would click?`,
- R_KV:w=>`${N(w.K)} people clicked and ${N(w.V)} bought. If only 100 people clicked, how many would buy?`,
- C_BK:w=>`You paid ${F('B',w.B)} and got ${N(w.K)} clicks. CPC means cost <b>per</b> click, and “per” means divide. Share the money between the clicks.`,
- M_BI:w=>`Put the views in bags of 1,000. That makes ${N(w.I/1000)} bags. CPM means cost <b>per</b> 1,000 impressions, so share ${F('B',w.B)} between the bags.`,
- A_BV:w=>`You paid ${F('B',w.B)} and got ${N(w.V)} buyers. CPA means cost <b>per</b> conversion, and “per” means divide. Share the money between the buyers.`,
- S_OA:w=>`You put in ${F('B',w.CPA)} and an order worth ${F('B',w.AOV)} comes back. How many times bigger is it?`
-};
-function step(p,w){const r=R[p];return{why:WHY[p](w),pair:[NAME[r[0]],NAME[r[1]]],out:r[2],val:w[r[2]],how:r[3],calc:r[4](F(r[0],w[r[0]]),F(r[1],w[r[1]]))+' = '+F(r[2],w[r[2]])}}
-const st=(pair,out,val,how,calc,label,why)=>({pair,out,val,how,calc,label,why});
-function make(t){
- const w=world(),biz=pick(BIZ),pl=pick(t.sp=='video'?['Instagram','Facebook','Meta Ads']:PLAT);let two=null;let intro=`A ${biz} runs a ${STAGE[t.lv][2]} ${pl} campaign. `,text,given={},steps,ans,note='';
- if(!t.sp){
-  t.g.forEach(k=>given[k]=w[k]);
-  const target=given.V&&(t.want=='I'||t.want=='B'||t.want=='K'),s=[],verb=[];
-  if(given.B)s.push(`It spends ${b(F('B',w.B))}`);
-  ['I','K','V'].forEach(k=>{if(given[k])verb.push(b(`${N(w[k])} ${NAME[k]}`))});
-  if(verb.length)s.push(target&&verb.length==1?`It needs ${verb[0]}`:`It gets ${list(verb)}`);
-  const m=t.g.filter(k=>!'IKVB'.includes(k)).map(k=>`${k=='AOV'?'average order value':NAME[k]} is ${b(F(k,w[k]))}`);
-  if(m.length)s.push(cap(list(m)));
-  const a=ASK[t.want];
-  const ask=t.want=='B'?(target?'How much budget does it need?':'How much did it spend?'):'IKV'.includes(t.want)?a+(target?' does it need?':' does it get?'):a;
-  text=intro+s.join('. ')+'. '+b(ask);steps=t.p.map(p=>step(p,w));ans=w[t.want];
-  if(t.extra)note=`You did not need ${NAME[t.extra]}. Interview questions often include an extra number.`;
- }else if(t.sp=='daily'){
-  const n=pick([5,7,10,14,15,20,30]);if(!int(w.B/n/10))return null;const d=w.B/n;
-  given={CPC:w.CPC,CVR:w.CVR,d,n};text=intro+`It spends ${b('₹'+N(d)+' a day')} for ${b(n+' days')}. CPC is ${b(F('CPC',w.CPC))} and CVR is ${b(F('CVR',w.CVR))}. ${b('How many conversions does it get in total?')}`;
-  steps=[st(['daily budget','days'],'B',w.B,'Daily budget × days',`₹${N(d)} × ${n} = ${F('B',w.B)}`,'',`You spend the same ₹${N(d)} every day for ${n} days. Add it all up.`),step('K_BC',w),step('V_KC',w)];ans=w.V;
- }else if(t.sp=='uplift'){
-  const c=pick(CVRS.filter(x=>x>w.CVR&&int(w.K*x/100)));if(!c)return null;const v=Math.round(w.K*c/100);
-  given={B:w.B,CPC:w.CPC,c0:w.CVR,c};text=intro+`Budget is ${b(F('B',w.B))} and CPC is ${b(F('CPC',w.CPC))}. After a landing page fix, CVR rises from ${b(w.CVR+'%')} to ${b(c+'%')}. ${b('How many extra conversions does it get?')}`;
-  steps=[step('K_BC',w),st(['clicks','old CVR'],'',w.V,'Clicks × old CVR',`${N(w.K)} × ${w.CVR}% = ${N(w.V)}`,'conversions before',WHY.V_KC(w)),st(['clicks','new CVR'],'',v,'Clicks × new CVR',`${N(w.K)} × ${c}% = ${N(v)}`,'conversions after',WHY.V_KC({K:w.K,CVR:c})),st(['after','before'],'X',v-w.V,'After − before',`${N(v)} − ${N(w.V)} = ${N(v-w.V)}`,'',`You had ${N(w.V)} and now you have ${N(v)}. How many more is that?`)];ans=v-w.V;
-  two={names:['Before the fix','After the fix'],m:[{B:w.B,CPC:w.CPC,CVR:w.CVR},{B:w.B,CPC:w.CPC,CVR:c}],to:[[[0,'K'],[1,'K']],[[0,'V']],[[1,'V']],[]]};
- }else if(t.sp=='compare'){
-  const c=pick([5,8,10,12,15,16,20,25,30,40,50]),cv=pick(CVRS),k=w.B/c,v=k*cv/100;if(c==w.CPC||!int(k)||!int(v)||v<3||Math.round(v)==w.V)return null;const d=Math.abs(Math.round(v)-w.V);
-  given={B:w.B,CPC:w.CPC,CVR:w.CVR,c,cv};text=`A ${biz} tests two campaigns, each with a budget of ${b(F('B',w.B))}. Campaign A has CPC ${b('₹'+w.CPC)} and CVR ${b(w.CVR+'%')}. Campaign B has CPC ${b('₹'+c)} and CVR ${b(cv+'%')}. ${b('How many more conversions does the better campaign get?')}`;
-  steps=[st(['cost','A’s CPC'],'',w.K,'Cost ÷ CPC',`${F('B',w.B)} ÷ ₹${w.CPC} = ${N(w.K)}`,'A’s clicks',WHY.K_BC(w)),st(['A’s clicks','A’s CVR'],'',w.V,'Clicks × CVR',`${N(w.K)} × ${w.CVR}% = ${N(w.V)}`,'A’s conversions',WHY.V_KC(w)),st(['cost','B’s CPC'],'',k,'Cost ÷ CPC',`${F('B',w.B)} ÷ ₹${c} = ${N(k)}`,'B’s clicks',WHY.K_BC({B:w.B,CPC:c})),st(['B’s clicks','B’s CVR'],'',v,'Clicks × CVR',`${N(k)} × ${cv}% = ${N(v)}`,'B’s conversions',WHY.V_KC({K:k,CVR:cv})),st(['A’s conversions','B’s conversions'],'X',d,'Bigger − smaller',`${N(Math.max(v,w.V))} − ${N(Math.min(v,w.V))} = ${N(d)}`,'',`A got ${N(w.V)} and B got ${N(v)}. Take the small number away from the big one.`)];two={names:['Campaign A','Campaign B'],m:[{B:w.B,CPC:w.CPC,CVR:w.CVR},{B:w.B,CPC:c,CVR:cv}],to:[[[0,'K']],[[0,'V']],[[1,'K']],[[1,'V']],[]]};ans=d;note=`Campaign ${v>w.V?'B':'A'} wins.`;
- }else if(t.sp=='days'){
-  const n=pick([5,6,8,10,12,15,16,20,24,25,30,40]);if(!int(w.B/n/10))return null;const d=w.B/n;
-  given={V:w.V,CPA:w.CPA,d};text=intro+`CPA is ${b(F('CPA',w.CPA))} and the daily budget is ${b('₹'+N(d))}. ${b(`How many days will it take to get ${N(w.V)} conversions?`)}`;
-  steps=[step('B_VA',w),st(['cost','daily budget'],'T',n,'Total cost ÷ Daily budget',`${F('B',w.B)} ÷ ₹${N(d)} = ${n}`,'',`Think of ${F('B',w.B)} in a piggy bank. You take out ₹${N(d)} each day. How many days until it is empty?`)];ans=n;
- }else{
-  const r=pick([4,5,8,10,12,15,20,25,30]),cpv=w.CPC*r/100;if(cpv>6)return null;
-  given={CPV:cpv,VTR:r,CVR:w.CVR};text=`A ${biz} runs a video campaign on ${pl}. CPV is ${b(F('CPV',cpv))}, view-to-click rate is ${b(r+'%')} and CVR is ${b(w.CVR+'%')}. ${b('What is the CPA?')}`;
-  steps=[st(['CPV','view-to-click rate'],'CPC',w.CPC,'CPV ÷ view-to-click rate',`${F('CPV',cpv)} ÷ ${r}% = ${F('CPC',w.CPC)}`,'',`Pretend you got 100 video views. They cost ${F('B',cpv*100)}, and ${r} people click. Share the money between those clicks.`),step('A_CV',w)];ans=w.CPA;
- }
- text=text.replace(/\. cPA/g,'. CPA');
- return{t:t.id,fver:2,sig:t.id+':'+Object.values(given).join(','),calc:steps.map(s=>s.calc).join('|'),two,text,given,steps,ans,note,want:t.want,shown:0,done:0,msg:'',cls:'',draft:''};
-}
-const GOAL={I:'impressions: how many times the ad is seen',K:'clicks: how many people tap the ad',V:'conversions: how many people buy',B:'the cost (budget): how much money is spent',CTR:'CTR: out of every 100 people who see the ad, how many click',CVR:'CVR: out of every 100 people who click, how many buy',CPM:'CPM: the price of 1,000 impressions',CPC:'CPC: the price of one click',CPA:'CPA: the price of one conversion (one buyer)',ROAS:'ROAS: how many times your money comes back',X:'a difference: the bigger number of conversions minus the smaller one',T:'days: how long the money must be spent to reach the target'};
-const outName=s=>s.label||NAME[s.out];
-const LV=[['1','Top of funnel'],['2','Mid of funnel'],['3','Bottom of funnel'],['4','Full funnel'],['0','Mixed']];
-// State. Same storage key as before, so earlier progress and seen questions still load.
-const KEY='adMetricsPractice1';
-let S={level:'1',find:'all',seen:[],used:[],ok:0,total:0,streak:0,best:0,by:{},view:'prac',q:null};
-const seen=new Set(),desk=()=>matchMedia('(pointer:fine)').matches;
-const merge=()=>{try{JSON.parse(localStorage.getItem(KEY))?.seen?.forEach(x=>seen.add(x))}catch(e){}};
-const save=()=>{merge();S.seen=[...seen];try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const pool=()=>T.filter(t=>(S.level=='0'||t.lv==S.level)&&(S.find=='all'||t.want==S.find));
-
-// Practise
-function fresh(only){
- let ts=only!=null?[T[only]]:pool();const last=S.q?.t;merge();
- if(only==null){ // every kind once before any kind comes round again
-  let left=ts.filter(t=>!S.used.includes(t.id));
-  if(!left.length){S.used=S.used.filter(i=>!ts.some(t=>t.id==i));left=ts}
-  ts=left.length>1?left.filter(t=>t.id!=last):left;
- }
- for(let i=0;i<4000;i++){const q=make(pick(ts));if(q&&!seen.has(q.sig)&&!seen.has(q.calc)){seen.add(q.calc);if(!S.used.includes(q.t))S.used.push(q.t);S.q=q;save();draw();scrollTo(0,0);if(desk())$('ans').focus({preventScroll:true});return}}
- S.q.msg='You have finished every question of this kind. Choose another level or another thing to find.';S.q.cls='no';draw();
-}
-function filters(){
- const w=[...new Set(T.filter(t=>S.level=='0'||t.lv==S.level).map(t=>t.want))];if(S.find!='all'&&!w.includes(S.find))S.find='all';
- $('levels').innerHTML=LV.map(([v,n])=>`<button data-l="${v}" aria-pressed="${v==S.level}">${n}</button>`).join('');
- $('find').innerHTML='<option value="all">Anything</option>'+w.map(k=>`<option value="${k}">${cap(NAME[k])}</option>`).join('');$('find').value=S.find;
- const on=$('levels').querySelector('[aria-pressed=true]');if(on)$('levels').scrollLeft=on.offsetLeft-$('levels').offsetLeft-60;
-}
-function map(q,full){
- const val=(m,k)=>m[k]!=null?F(k,m[k]):null;let hot='';
- if(q.two){
-  const m=q.two.m.map(x=>({...x}));q.steps.slice(0,full).forEach((s,i)=>q.two.to[i].forEach(([j,k])=>m[j][k]=s.val));
-  return `<table class="vs"><thead><tr><th></th>${q.two.names.map(n=>`<th>${n}</th>`).join('')}</tr></thead><tbody>${['B','CPC','K','CVR','V'].map(k=>`<tr><th class="${'KV'.includes(k)?k:'B'}">${cap(NAME[k])}</th>${m.map(x=>`<td>${val(x,k)??'?'}</td>`).join('')}</tr>`).join('')}</tbody></table><div class="more"><div class="cell want">${T[q.t].sp=='compare'?'Difference in conversions':'Extra conversions'}<span class="n">${q.done?N(q.ans):'Find this'}</span></div></div>`;
- }
- const m={...q.given};q.steps.slice(0,full).forEach(s=>{if(s.out){m[s.out]=s.val;hot=s.out}});
- const c=(k,cls,l)=>`<div class="cell ${cls} ${q.want==k?'want':''} ${hot==k?'hot':''}">${l||cap(NAME[k])}<span class="n">${val(m,k)??(q.want==k?'Find this':'–')}</span></div>`;
- const rate=k=>`<span class="${q.want==k?'want':''}">${k} <b>${val(m,k)??(q.want==k?'?':'–')}</b></span>`;
- const extra=[];
- if(m.B!=null||q.want=='B'||m.d!=null)extra.push(c('B','cost',m.d!=null?'Total cost':'Cost'));
- if(m.d!=null)extra.push(`<div class="cell cost">Daily budget<span class="n">₹${N(m.d)}</span></div>`);
- if(m.n!=null)extra.push(`<div class="cell cost">Days<span class="n">${m.n}</span></div>`);if(q.want=='T')extra.push(c('T','cost'));
- if(m.CPV!=null)extra.push(c('CPV','cost'),c('VTR','cost','View-to-click'));
- if(m.AOV!=null)extra.push(c('AOV','cost'));if(q.want=='ROAS')extra.push(c('ROAS','cost'));
- return `<div class="rates">${rate('CTR')}${rate('CVR')}</div><div class="fun">${[['I','CPM'],['K','CPC'],['V','CPA']].map(([a,k])=>`<div>${c(a,a)}${c(k,'cost')}</div>`).join('')}</div>${extra.length?`<div class="more">${extra.join('')}</div>`:''}`;
-}
-// same order as the written formula: Impressions × CPM ÷ 1000
-const isCost=x=>x.how=='Impressions ÷ 1000 × CPM';
-function stepCard(x,k,open){
- const name=cap(outName(x)),how=isCost(x)?'Impressions × CPM ÷ 1000':x.how,calc=isCost(x)?x.calc.replace(/^(\S+) ÷ 1000 × (\S+) =/,'$1 × $2 ÷ 1000 ='):x.calc;
- return `<div class="st"><h3>Step ${k+1}</h3><div class="calc"><div>${name} = ${how}</div>${open?`<div>${name} = ${calc}</div>`:'<div>Now you calculate it and type your answer.</div>'}</div>${x.why?`<p>${x.why}</p>`:''}</div>`;
-}
-function draw(){
- const q=S.q,full=Math.floor(q.shown/2),names=q.steps.map(outName),stg=STAGE[T[q.t].lv];
- $('streak').textContent='Streak '+S.streak;$('stage').className='stage '+stg[1];$('stage').textContent=stg[0];$('q').innerHTML=q.text;$('map').innerHTML=map(q,full);
- $('anslab').textContent=`Type the ${NAME[q.want]}${money.includes(q.want)?' in ₹':pct.includes(q.want)?' in %':''} (or calculate here)`;
- $('ans').value=q.draft;preview();$('msg').textContent=q.msg;$('msg').className=q.cls;
- const end=!!q.done;$('form').hidden=$('hint').hidden=end;$('like').hidden=!end;
- $('next').textContent=end?'Next question':'Skip';$('next').className=end?'pri':'';
- $('hint').textContent=q.plan?'Show answer':'Teach me';
- $('steps').innerHTML=q.plan?`<div class="st"><h3>What do they want?</h3><p>They want ${GOAL[q.want]}.</p><p style="margin-top:6px">${names.length>1?`First find ${b(names.slice(0,-1).join(', then '))}. Then find ${b(names.at(-1))}.`:'You can get it in one step.'}</p></div>`+q.steps.slice(0,Math.ceil(q.shown/2)).map((x,k)=>stepCard(x,k,k<full)).join('')+(end&&q.note?`<div class="st"><p>${q.note}</p></div>`:''):'<div class="empty">Stuck? Press Teach me, and all the steps appear here in simple words.</div>';
-
-}
-function finish(ok){const q=S.q;if(q.done)return;const l=T[q.t].lv,a=S.by[l]||(S.by[l]={ok:0,n:0});q.done=1;q.plan=1;q.shown=q.steps.length*2;S.total++;a.n++;if(ok){S.ok++;a.ok++;S.streak++;S.best=Math.max(S.best,S.streak)}else S.streak=0}
-function evalAns(raw,asPct){
- const s=raw.replace(/[₹,\s]|rs\.?/gi,'').replace(/×|(?<=[\d)%])x(?=[\d(+-])/gi,'*').replace(/÷/g,'/').replace(/−/g,'-');
- if(!s)return null;
- if(asPct&&/^[+-]?\d*\.?\d+%$/.test(s))return{val:Number(s.slice(0,-1)),expr:false};
- if(/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(s))return{val:Number(s),expr:false};
- const t=s.match(/\d*\.?\d+(?:e[+-]?\d+)?|[+\-*/()%]/gi);
- if(!t||t.join('').length!=s.length)return{err:1};
- let i=0;
- const prim=()=>{
-  if(t[i]=='('){i++;const v=expr();if(t[i]!=')')return NaN;i++;return v}
-  const tok=t[i++];
-  if(!tok||!/^\d*\.?\d+(?:e[+-]?\d+)?$/i.test(tok)||tok=='.')return NaN;
-  return Number(tok);
- };
- const fac=()=>{
-  let sign=1;
-  while(t[i]=='+'||t[i]=='-'){if(t[i]=='-')sign=-sign;i++}
-  let v=sign*prim();
-  while(t[i]=='%'){v/=100;i++}
-  return v;
- };
- const term=()=>{let v=fac();while(t[i]=='*'||t[i]=='/'){const op=t[i++],r=fac();v=op=='*'?v*r:v/r}return v};
- const expr=()=>{let v=term();while(t[i]=='+'||t[i]=='-'){const op=t[i++],r=term();v=op=='+'?v+r:v-r}return v};
- const v=expr();
- if(i!=t.length)return{err:1};
- return Number.isFinite(v)?{val:v,expr:true}:{err:2};
-}
-const cleanNum=v=>String(Number(v.toPrecision(12)));
-function preview(){
- const r=S.q?evalAns($('ans').value,pct.includes(S.q.want)):null;
- $('ans-pre').innerHTML=r?.err==2?'<span class="err">Can’t divide by 0</span>':r?.expr?`<button type="button" id="ans-apply">= ${Number(r.val.toPrecision(12)).toLocaleString('en-IN',{maximumFractionDigits:4})} (click or press =)</button>`:'';
-}
-$('ans-pre').addEventListener('click',e=>{
- if(e.target.id!='ans-apply')return;
- const r=evalAns($('ans').value,pct.includes(S.q.want));
- if(r&&Number.isFinite(r.val)){$('ans').value=cleanNum(r.val);S.q.draft=$('ans').value;save();preview();if(desk())$('ans').focus({preventScroll:true})}
-});
-$('form').addEventListener('submit',e=>{
- e.preventDefault();const q=S.q;if(q.done)return;
- const r=evalAns($('ans').value,pct.includes(q.want)),v=r&&!r.err?r.val:NaN,near=(a,c)=>Math.abs(a-c)<=Math.max(.011,Math.abs(c)*.002);q.draft=$('ans').value;q.cls='no';
- if(r?.err==2)q.msg='Can’t divide by 0.';
- else if(!Number.isFinite(v))q.msg='Type a number or math, such as 12000 / 24.';
- else if(near(v,q.ans)){finish(true);q.cls='ok';q.msg=`Correct! The answer is ${F(q.want,q.ans)}.`;$('ans').blur()}
- else{const mid=q.steps.slice(0,-1).find(s=>near(v,s.val));
-  q.msg=mid?`Good, that is ${outName(mid)}. Keep going to find ${NAME[q.want]}.`:[100,.01].some(f=>near(v,q.ans*f))?'Very close. Check the percentage: 5% means 5 ÷ 100.':[1000,.001].some(f=>near(v,q.ans*f))?'Very close. CPM is for 1,000 impressions, so check the 1000.':'Not yet. Try again, or press Teach me.'}
- save();draw();
-});
-$('ans').addEventListener('input',()=>{
- const raw=$('ans').value;
- if(raw.includes('=')){
-  const r=evalAns(raw.replace(/=/g,''),pct.includes(S.q.want));
-  if(r&&Number.isFinite(r.val))$('ans').value=cleanNum(r.val);
- }
- S.q.draft=$('ans').value;save();preview();
-});
-$('ans').addEventListener('focus',()=>{if(!desk())document.body.classList.add('typing')});$('ans').addEventListener('blur',()=>document.body.classList.remove('typing'));
-$('hint').addEventListener('click',()=>{
- const q=S.q;if(!q.plan){q.plan=1;q.shown=q.steps.length*2-1}else q.shown=q.steps.length*2; // one press shows every step; the last sum is left to do
- if(q.shown>=q.steps.length*2){finish(false);q.msg=`The answer is ${F(q.want,q.ans)}. Try the same kind with new numbers.`;q.cls=''}
- save();draw();if(innerWidth<900)(q.done?$('msg'):$('steps')).scrollIntoView({block:q.done?'center':'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-});
-$('next').addEventListener('click',()=>fresh());$('like').addEventListener('click',()=>fresh(S.q.t));
-$('levels').addEventListener('click',e=>{const l=e.target.dataset.l;if(l&&l!=S.level){S.level=l;filters();fresh()}});
-$('find').addEventListener('change',e=>{S.find=e.target.value;fresh()});
-
-// Formulas: each one written three ways, nothing else
-const FX=[
- ['CPM = Cost ÷ Impressions × 1000','Impressions = Cost ÷ CPM × 1000','Cost = Impressions × CPM ÷ 1000'],
- ['CPC = Cost ÷ Clicks','Clicks = Cost ÷ CPC','Cost = Clicks × CPC'],
- ['CPA = Cost ÷ Conversions','Conversions = Cost ÷ CPA','Cost = Conversions × CPA'],
- ['CTR = Clicks ÷ Impressions × 100','Impressions = Clicks ÷ CTR','Clicks = Impressions × CTR'],
- ['CVR = Conversions ÷ Clicks × 100','Clicks = Conversions ÷ CVR','Conversions = Clicks × CVR'],
- ['ROAS = Revenue ÷ Cost','Cost = Revenue ÷ ROAS','Revenue = Cost × ROAS']
-];
-const FX2=[
- ['CPA = CPC ÷ CVR','CVR = CPC ÷ CPA','CPC = CPA × CVR'],
- ['CPM = CPC × CTR × 1000','CPC = CPM ÷ CTR ÷ 1000','CTR = CPM ÷ CPC ÷ 1000'],
- ['ROAS = Order value ÷ CPA','CPA = Order value ÷ ROAS','Order value = CPA × ROAS']
-];
-const fcards=a=>a.map(g=>`<article class="fc"><h3>${g[0].split(' = ')[0]}</h3>${g.map(l=>{const [x,y]=l.split(' = ');return `<p><b>${x}</b> = ${y}</p>`}).join('')}</article>`).join('');
-$('fx').innerHTML=fcards(FX);$('fx2').innerHTML=fcards(FX2);
-
-// Tricks, and a game that only asks for the formula
-const PAIR=[['CVR','Clicks + Conversions'],['CTR','Impressions + Clicks'],['CPC','Cost + Clicks'],['CPA','Cost + Conversions'],['CPM','Cost + Impressions'],['ROAS','Cost + Revenue']];
-$('pairs').innerHTML=PAIR.map(([a,w])=>`<div class="rw"><span>${w}</span><b>${a}</b></div>`).join('');
-const ACT=[['buy','sales','sale'],['sign up','sign-ups','sign-up'],['book','bookings','booking'],['order','orders','order'],['install the app','installs','install']];
-// [answer, question, the line to use]
-function gmake(){
- const w=world(),[v,ns,n]=pick(ACT),V=N(w.V),K=N(w.K),I=N(w.I),c=x=>F('CPC',x),a=pick(PAIR)[0];
- const [q,l]=pick({
-  CVR:[[`${K} people click. ${V} of them ${v}.`,'CVR = Conversions ÷ Clicks × 100'],[`${K} people click. ${w.CVR}% of them ${v}. How many ${ns}?`,'Conversions = Clicks × CVR'],[`You need ${V} ${ns}. Out of the people who click, ${w.CVR}% ${v}. How many clicks?`,'Clicks = Conversions ÷ CVR']],
-  CTR:[[`${I} people see the ad. ${K} of them click.`,'CTR = Clicks ÷ Impressions × 100'],[`${I} people see the ad. ${w.CTR}% of them click. How many clicks?`,'Clicks = Impressions × CTR'],[`You need ${K} clicks. Out of the people who see the ad, ${w.CTR}% click. How many impressions?`,'Impressions = Clicks ÷ CTR']],
-  CPC:[[`You spend ${c(w.B)} and get ${K} clicks.`,'CPC = Cost ÷ Clicks'],[`You have ${c(w.B)}. One click costs ${c(w.CPC)}. How many clicks?`,'Clicks = Cost ÷ CPC'],[`You want ${K} clicks. One click costs ${c(w.CPC)}. How much will you spend?`,'Cost = Clicks × CPC']],
-  CPA:[[`You spend ${c(w.B)} and get ${V} ${ns}.`,'CPA = Cost ÷ Conversions'],[`You have ${c(w.B)}. One ${n} costs you ${c(w.CPA)}. How many ${ns}?`,'Conversions = Cost ÷ CPA'],[`You want ${V} ${ns}. One ${n} costs you ${c(w.CPA)}. How much will you spend?`,'Cost = Conversions × CPA']],
-  CPM:[[`You spend ${c(w.B)}. The ad is seen ${I} times.`,'CPM = Cost ÷ Impressions × 1000'],[`You have ${c(w.B)}. 1,000 impressions cost ${c(w.CPM)}. How many impressions?`,'Impressions = Cost ÷ CPM × 1000'],[`You want ${I} impressions. 1,000 impressions cost ${c(w.CPM)}. How much will you spend?`,'Cost = Impressions × CPM ÷ 1000']],
-  ROAS:[[`You spend ${c(w.B)} on ads and earn ${c(w.B*w.ROAS)}.`,'ROAS = Revenue ÷ Cost'],[`You spend ${c(w.B)}. Every ₹1 brings back ₹${w.ROAS}. How much do you earn?`,'Revenue = Cost × ROAS']]
- }[a]);
- return{a,q,l,n:ns,bad:[],ok:false};
-}
-function gnew(){merge();const last=S.g?.a;let g,i=0;do g=gmake();while((seen.has('G'+g.q)||g.a==last)&&i++<3000);seen.add('G'+g.q);S.g=g;save();gdraw()}
-function gdraw(){
- const g=S.g,rate=g.a=='CTR'||g.a=='CVR',last=g.bad.at(-1);
- $('gq').textContent=g.q;
- $('gb').innerHTML=PAIR.map(([a])=>`<button data-g="${a}" class="${g.ok&&a==g.a?'ok':''}" ${g.ok||g.bad.includes(a)?'disabled':''}>${a}</button>`).join('');
- $('gm').innerHTML=g.ok?`Yes! ${'CVR CPA'.includes(g.a)&&g.n!='conversions'?cap(g.n)+' are conversions. ':''}${PAIR.find(p=>p[0]==g.a)[1]} means ${b(g.a)}.<br>${b(g.l)}`:last?`Not ${last}. ${rate?'There is no ₹ here, so it is CTR or CVR.':'There is ₹ here, so look for the other word: clicks, conversions, impressions or revenue.'}`:'';
- $('gn').textContent=g.ok?'Next':'Skip';$('gn').className=g.ok?'pri':'';
-}
-$('gb').addEventListener('click',e=>{const a=e.target.dataset.g;if(!a)return;a==S.g.a?S.g.ok=true:S.g.bad.push(a);save();gdraw()});
-$('gn').addEventListener('click',gnew);
-function sub(){const s=['fx','tr'].includes(S.sub)?S.sub:'gl';for(const x of document.querySelectorAll('[data-s]')){x.setAttribute('aria-pressed',x.dataset.s==s);$('s-'+x.dataset.s).hidden=x.dataset.s!=s}if(s=='tr')S.g?gdraw():gnew()}
-$('sub').addEventListener('click',e=>{if(e.target.dataset.s){S.sub=e.target.dataset.s;save();sub();scrollTo(0,0)}});
-
-// Progress and navigation
-function progress(){
- $('nums').innerHTML=[[S.ok,'Solved'],[S.total?Math.round(S.ok/S.total*100)+'%':'–','Without help'],[S.streak,'Streak'],[S.best,'Best streak']].map(([n,l])=>`<div><span class="n" style="color:var(--ink)">${n}</span><span>${l}</span></div>`).join('');
- $('bars').innerHTML=LV.slice(0,4).map(([v,n])=>{const a=S.by[v]||{ok:0,n:0};return `<div><div class="t"><b>${n}</b><span>${a.n?`${a.ok} of ${a.n}`:'Not started'}</span></div><div class="b"><i style="width:${a.n?a.ok/a.n*100:0}%"></i></div></div>`}).join('');
-}
-function show(){
- for(const v of['prac','form','prog'])$('v-'+v).hidden=v!=S.view;
- for(const x of document.querySelectorAll('[data-v]'))x.dataset.v==S.view?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current');
- if(S.view=='form')sub();if(S.view=='prog')progress();save();scrollTo(0,0);
-}
-$('nav').addEventListener('click',e=>{const x=e.target.closest('[data-v]');if(x){S.view=x.dataset.v;show()}});
-$('reset').addEventListener('click',()=>{S.ok=S.total=S.streak=S.best=0;S.by={};save();draw();progress()});
-function start(d){
- let o=d&&d.q?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
- if(o&&Array.isArray(o.seen))S={...S,...o};
- if(!['prac','form','prog'].includes(S.view))S.view='prac';if(S.by==null)S.by={};
- S.seen.forEach(x=>seen.add(x));filters();
- if(S.q&&S.q.fver==2&&T[S.q.t]&&(S.q.two||!['uplift','compare'].includes(T[S.q.t].sp)))draw();else fresh();
- show();
-}
-start();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
-}
-</script></body></html>
+  <nav id="nav" aria-label="Main">
+    <button data-v="prac"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>Practise</button>
+    <button data-v="form"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 18h14M9 12h6M12 9v6"/></svg>Formulas</button>
+    <button data-v="prog"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-11"/></svg>Progress</button>
+  </nav>
+</body>
+</html>
