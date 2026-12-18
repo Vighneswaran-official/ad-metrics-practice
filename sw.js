@@ -1,5 +1,5 @@
 // Works offline after the first visit. Online visits always get the newest version.
-const CACHE = 'ad-metrics-v6';
+const CACHE = 'ad-metrics-v7';
 const ASSETS = [
   './',
   './index.html',

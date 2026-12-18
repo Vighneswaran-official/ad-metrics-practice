@@ -292,7 +292,7 @@
     $('stage').textContent = stg[0];
     $('q').innerHTML = q.text;
     $('map').innerHTML = map(q, full);
-    $('anslab').textContent = `Type the ${NAME[q.want]}${money.includes(q.want) ? ' in ₹' : pct.includes(q.want) ? ' in %' : ''} (or calculate here)`;
+    $('anslab').textContent = `Type ${NAME[q.want]}${money.includes(q.want) ? ' (₹)' : pct.includes(q.want) ? ' (%)' : ''} or math`;
     $('ans').value = q.draft;
     preview();
     $('msg').textContent = q.msg;
