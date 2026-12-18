@@ -230,6 +230,8 @@
     const w = [...new Set(T.filter((t) => S.level === '0' || String(t.lv) === String(S.level)).map((t) => t.want))];
     if (S.find !== 'all' && !w.includes(S.find)) S.find = 'all';
     $('levels').innerHTML = LV.map(([v, n]) => `<button data-l="${v}" aria-pressed="${v === String(S.level)}">${n}</button>`).join('');
+    $('stage-sel').innerHTML = LV.map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
+    $('stage-sel').value = String(S.level);
     $('find').innerHTML = '<option value="all">Anything</option>' + w.map((k) => `<option value="${k}">${cap(NAME[k])}</option>`).join('');
     $('find').value = S.find;
     const on = $('levels').querySelector('[aria-pressed=true]');
@@ -359,17 +361,26 @@
       q.msg = `Correct! The answer is ${F(q.want, q.ans)}.`;
       $('ans').blur();
     } else {
+      q.plan = 1;
+      q.shown = Math.max(q.shown, q.steps.length * 2 - 1);
       const mid = q.steps.slice(0, -1).find((s) => near(v, s.val));
+      const where = innerWidth < 900 ? 'below' : 'on the right';
       q.msg = mid
-        ? `Good, that is ${outName(mid)}. Keep going to find ${NAME[q.want]}.`
+        ? `Your answer is wrong — that is ${outName(mid)}. Follow the steps ${where} to find ${NAME[q.want]}.`
         : [100, 0.01].some((f) => near(v, q.ans * f))
-          ? 'Very close. Check the percentage: 5% means 5 ÷ 100.'
+          ? `Your answer is wrong. Very close — check the percentage (5% = 5 ÷ 100). Follow the steps ${where}.`
           : [1000, 0.001].some((f) => near(v, q.ans * f))
-            ? 'Very close. CPM is for 1,000 impressions, so check the 1000.'
-            : 'Not yet. Try again, or press Teach me.';
+            ? `Your answer is wrong. Very close — CPM is per 1,000 impressions, so check the 1000. Follow the steps ${where}.`
+            : `Your answer is wrong. Check the steps ${where} and try again.`;
     }
     save();
     draw();
+    if (!q.done && q.plan && innerWidth < 900) {
+      $('msg').scrollIntoView({
+        block: 'nearest',
+        behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'
+      });
+    }
   });
 
   $('ans').addEventListener('input', () => {
@@ -420,6 +431,11 @@
       filters();
       fresh();
     }
+  });
+  $('stage-sel').addEventListener('change', (e) => {
+    S.level = e.target.value;
+    filters();
+    fresh();
   });
   $('find').addEventListener('change', (e) => {
     S.find = e.target.value;

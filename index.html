@@ -14,10 +14,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/styles.css">
-  <script defer src="./js/data.js"></script>
-  <script defer src="./js/math.js"></script>
-  <script defer src="./js/app.js"></script>
+  <link rel="stylesheet" href="./css/styles.css?v=8">
+  <script defer src="./js/data.js?v=8"></script>
+  <script defer src="./js/math.js?v=8"></script>
+  <script defer src="./js/app.js?v=8"></script>
 </head>
 <body>
   <header id="top">
@@ -29,7 +29,10 @@
     <section id="v-prac">
       <div class="filters">
         <div id="levels" class="seg" role="group" aria-label="Funnel stage"></div>
-        <label class="find">Find <select id="find"></select></label>
+        <div class="flt-row">
+          <label class="find flt-stage">Stage <select id="stage-sel"></select></label>
+          <label class="find">Find <select id="find"></select></label>
+        </div>
       </div>
       <div class="cols">
         <div>
